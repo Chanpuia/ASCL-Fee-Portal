@@ -12,7 +12,7 @@
             <span class="arrow">›</span>
         </a>
     @empty
-        <div style="padding:20px;color:var(--muted);text-align:center;">No departments available.</div>
+        <div style="padding:20px;color:var(--muted);text-align:center;">No subcribers available.</div>
     @endforelse
 </div>
 @endsection
