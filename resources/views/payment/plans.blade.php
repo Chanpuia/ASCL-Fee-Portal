@@ -1,11 +1,11 @@
 @extends('layouts.app')
-@section('title', $entity->name . ' — Fee Plans')
+@section('title', $service->name . ' Plans — ' . $department->name)
 
 @section('content')
-<a href="{{ url()->previous() }}" class="back-link">← Back</a>
+<a href="{{ route('departments.services', $department) }}" class="back-link">← Back to Services</a>
 
-<h1 class="page-title">{{ $entity->name }}</h1>
-<p class="page-subtitle">Select a fee plan to proceed with payment.</p>
+<h1 class="page-title">{{ $service->name }}</h1>
+<p class="page-subtitle">{{ $department->name }} — select a fee plan to proceed.</p>
 
 <div class="link-list">
     @forelse($plans as $plan)
@@ -18,11 +18,11 @@
             </span>
             <span>
                 <span class="amount">₹{{ number_format($plan->amount, 0) }}</span>
-                <span class="arrow" style="margin-left:12px">›</span>
+                <span class="arrow" style="margin-left:12px;">›</span>
             </span>
         </a>
     @empty
-        <div style="padding:20px;color:var(--muted);text-align:center;">No fee plans available.</div>
+        <div style="padding:20px;color:var(--muted);text-align:center;">No plans available.</div>
     @endforelse
 </div>
 @endsection

@@ -5,7 +5,7 @@
 <a href="{{ url()->previous() }}" class="back-link">← Back</a>
 
 <h1 class="page-title">{{ $plan->name }}</h1>
-<p class="page-subtitle">{{ $plan->feeable->name }}</p>
+<p class="page-subtitle">{{ $plan->department->name }} — {{ $plan->service->name }}</p>
 
 {{-- Amount box --}}
 <div class="pay-amount-box">
@@ -28,66 +28,6 @@
         Open any UPI app (PhonePe, GPay, Paytm, BHIM) and scan the QR or enter the UPI ID above.
     </p>
 </div>
-
-{{-- Submission form
-<div class="card">
-    <div class="card-body">
-        <h2 class="card-title">Confirm Your Payment</h2>
-        <p style="color:var(--muted);font-size:.88rem;margin-bottom:20px;">
-            After completing the UPI payment, enter your details and the transaction reference number below.
-        </p>
-
-        <form action="{{ route('payment.submit', $plan) }}" method="POST">
-            @csrf
-
-            <div class="form-group">
-                <label class="form-label">Full Name <span class="req">*</span></label>
-                <input type="text" name="payer_name"
-                       class="form-control @error('payer_name') is-invalid @enderror"
-                       value="{{ old('payer_name') }}" placeholder="As on official records" required>
-                @error('payer_name')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Email Address</label>
-                <input type="email" name="payer_email"
-                       class="form-control @error('payer_email') is-invalid @enderror"
-                       value="{{ old('payer_email') }}" placeholder="optional">
-                @error('payer_email')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Phone Number</label>
-                <input type="text" name="payer_phone"
-                       class="form-control @error('payer_phone') is-invalid @enderror"
-                       value="{{ old('payer_phone') }}" placeholder="optional">
-                @error('payer_phone')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">UPI Reference / UTR Number <span class="req">*</span></label>
-                <input type="text" name="upi_reference_number"
-                       class="form-control @error('upi_reference_number') is-invalid @enderror"
-                       value="{{ old('upi_reference_number') }}"
-                       placeholder="12-digit transaction ID from your UPI app" required>
-                @error('upi_reference_number')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-                <p style="font-size:.8rem;color:var(--muted);margin-top:4px;">
-                    Find this in your UPI app under transaction history (also called UTR).
-                </p>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Submit Payment Details</button>
-        </form>
-    </div>
-</div> --}}
 
 <script>
 function copyUpi() {

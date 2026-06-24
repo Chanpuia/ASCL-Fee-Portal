@@ -10,69 +10,44 @@ use Illuminate\Http\Request;
 
 class PaymentController extends Controller
 {
-    // ── Home ──────────────────────────────────────────────────────────────────
+    public function home()       { return view('home'); }
+    public function about()      { return view('about'); }
+    public function contact()    { return view('contact'); }
+    public function ofc()        { return view('ofc'); }
+    public function cctv()       { return view('cctv'); }
 
-    public function home()
-    {
-        return view('home');
-    }
-
-    // ── About ─────────────────────────────────────────────────────────────────
-
-    public function about()
-    {
-        return view('about');
-    }
-
-    // ── Contact page ──────────────────────────────────────────────────────────
-
-    public function contact()
-    {
-        return view('contact');
-    }
-
-    // ── OFC info page ─────────────────────────────────────────────────────────
-
-    public function ofc()
-    {
-        return view('ofc');
-    }
-
-    // ── CCTV surveillance info page ───────────────────────────────────────────
-
-    public function cctv()
-    {
-        return view('cctv');
-    }
-
-    // ── Services list ─────────────────────────────────────────────────────────
-
+    // ── Services info hub ─────────────────────────────────────────────────────
     public function servicesList()
     {
         $services = Service::where('is_active', true)->orderBy('name')->get();
         return view('services.index', compact('services'));
     }
 
-    // ── Departments list ──────────────────────────────────────────────────────
-
+    // ── Step 1: Departments list ───────────────────────────────────────────────
     public function departmentsList()
     {
         $departments = Department::where('is_active', true)->orderBy('name')->get();
         return view('departments.index', compact('departments'));
     }
 
-    // ── Fee plans for a department ────────────────────────────────────────────
-
-    public function departmentPlans(Department $department)
+    // ── Step 2: Services subscribed by this department ─────────────────────────
+    public function departmentServices(Department $department)
     {
-        $plans  = $department->feePlans()->where('is_active', true)->get();
-        $entity = $department;
-        return view('payment.plans', compact('plans', 'entity'));
+        $services = $department->subscribedServices();
+        return view('departments.services', compact('department', 'services'));
     }
 
+    // ── Step 3: Fee plans for this department + service ────────────────────────
+    public function departmentServicePlans(Department $department, Service $service)
+    {
+        $plans = FeePlan::where('department_id', $department->id)
+                        ->where('service_id', $service->id)
+                        ->where('is_active', true)
+                        ->get();
+        return view('payment.plans', compact('department', 'service', 'plans'));
+    }
 
-    // ── Payment page ──────────────────────────────────────────────────────────
-
+    // ── Step 4: Payment page ───────────────────────────────────────────────────
     public function pay(FeePlan $plan)
     {
         $upiId  = config('payment.upi_id');
@@ -80,8 +55,7 @@ class PaymentController extends Controller
         return view('payment.pay', compact('plan', 'upiId', 'qrPath'));
     }
 
-    // ── Submit payment ────────────────────────────────────────────────────────
-
+    // ── Step 5: Submit ─────────────────────────────────────────────────────────
     public function submit(Request $request, FeePlan $plan)
     {
         $validated = $request->validate([
@@ -103,8 +77,7 @@ class PaymentController extends Controller
         return redirect()->route('payment.confirmation');
     }
 
-    // ── Confirmation ──────────────────────────────────────────────────────────
-
+    // ── Confirmation ───────────────────────────────────────────────────────────
     public function confirmation()
     {
         return view('payment.confirmation');

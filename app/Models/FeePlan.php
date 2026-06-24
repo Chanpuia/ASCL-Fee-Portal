@@ -7,16 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 class FeePlan extends Model
 {
     protected $fillable = [
-        'feeable_type', 'feeable_id',
+        'department_id', 'service_id',
         'name', 'amount', 'description', 'is_active',
     ];
 
-    /**
-     * The department or service this plan belongs to.
-     */
-    public function feeable()
+    public function department()
     {
-        return $this->morphTo();
+        return $this->belongsTo(Department::class);
+    }
+
+    public function service()
+    {
+        return $this->belongsTo(Service::class);
     }
 
     public function submissions()
