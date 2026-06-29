@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 
 // ── Home & static pages ───────────────────────────────────────────────────────
@@ -13,17 +14,18 @@ Route::get('/cctv',    [PaymentController::class, 'cctv'])->name('cctv');
 // ── Services (info hub) ───────────────────────────────────────────────────────
 Route::get('/services', [PaymentController::class, 'servicesList'])->name('services.index');
 
-// ── Payment flow ──────────────────────────────────────────────────────────────
-// Step 1: departments list
-Route::get('/departments', [PaymentController::class, 'departmentsList'])->name('departments.index');
+// ── Departments ───────────────────────────────────────────────────────────────
+Route::get('/departments',                                                        [PaymentController::class, 'departmentsList'])->name('departments.index');
+Route::get('/departments/{department}',                                           [PaymentController::class, 'departmentStatus'])->name('departments.status');
+Route::get('/departments/{department}/services',                                  [PaymentController::class, 'departmentServices'])->name('departments.services');
+Route::get('/departments/{department}/services/{service}/plans',                  [PaymentController::class, 'departmentServicePlans'])->name('departments.service.plans');
+Route::get('/departments/{department}/services/{service}/status',                 [PaymentController::class, 'departmentServiceStatus'])->name('departments.service.status');
 
-// Step 2: services subscribed by a department
-Route::get('/departments/{department}/services', [PaymentController::class, 'departmentServices'])->name('departments.services');
+// ── Payment ───────────────────────────────────────────────────────────────────
+Route::get('/pay/{plan}', [PaymentController::class, 'pay'])->name('payment.pay');
 
-// Step 3: fee plans for a department + service combo
-Route::get('/departments/{department}/services/{service}/plans', [PaymentController::class, 'departmentServicePlans'])->name('departments.service.plans');
-
-// Step 4 & 5: pay and submit
-Route::get( '/pay/{plan}',        [PaymentController::class, 'pay'])->name('payment.pay');
-Route::post('/pay/{plan}/submit', [PaymentController::class, 'submit'])->name('payment.submit');
-Route::get( '/pay/confirmation',  [PaymentController::class, 'confirmation'])->name('payment.confirmation');
+// ── Admin panel ───────────────────────────────────────────────────────────────
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/',                        [AdminController::class, 'index'])->name('index');
+    Route::post('/confirm/{subscription}', [AdminController::class, 'confirm'])->name('confirm');
+});

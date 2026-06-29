@@ -1079,6 +1079,66 @@ body {
     .step-arrow { display: none; }
     .home-cards-row { grid-template-columns: 1fr 1fr; }
 
+/* ─── Service row (services list with status link) ─── */
+.service-row {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+}
+
+.service-row:last-child { border-bottom: none; }
+
+.service-row-main {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background .15s;
+}
+
+.service-row-main:hover {
+    background: var(--green-light);
+    color: var(--green-dark);
+}
+
+.service-row-status {
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--green-dark);
+    text-decoration: none;
+    border-left: 1px solid var(--border);
+    white-space: nowrap;
+    transition: background .15s;
+}
+
+.service-row-status:hover {
+    background: var(--green-light);
+}
+
+/* ─── Pay notice ─── */
+.pay-notice {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: var(--green-light);
+    border: 1px solid #b2d8c3;
+    border-radius: 8px;
+    font-size: .88rem;
+    color: #1f4a32;
+    line-height: 1.6;
+}
+
+.pay-notice a {
+    color: var(--green-dark);
+    font-weight: 600;
+}
+
 
 /* ─── Responsive ─── */
 

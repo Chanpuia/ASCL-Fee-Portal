@@ -1,0 +1,107 @@
+/* =============================================================
+   LATE FEE — append these to your existing CSS file
+   No existing class names are touched.
+   ============================================================= */
+
+/* Warning box wrapping the breakdown table */
+.late-fee-box {
+    margin: 16px 0 24px;
+    border: 1px solid #F0C040;
+    border-radius: 8px;
+    background: #FFFBEB;
+    overflow: hidden;
+}
+
+.late-fee-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #FEF3C7;
+    border-bottom: 1px solid #F0C040;
+    font-size: 14px;
+    color: #78350F;
+}
+
+.late-fee-icon {
+    font-size: 18px;
+}
+
+/* Breakdown table inside the warning box */
+.late-fee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.lf-row td {
+    padding: 10px 16px;
+    border-bottom: 1px solid #FDE68A;
+}
+
+.lf-row:last-child td {
+    border-bottom: none;
+}
+
+.lf-label {
+    color: #44403C;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.lf-note {
+    font-size: 12px;
+    color: #92400E;
+    font-weight: 400;
+}
+
+.lf-amount {
+    text-align: right;
+    font-weight: 500;
+    white-space: nowrap;
+    vertical-align: top;
+    padding-top: 10px;
+}
+
+/* Fee rows — orange tint */
+.lf-row--fee .lf-label,
+.lf-row--fee .lf-amount {
+    color: #92400E;
+}
+
+/* Cap row */
+.lf-row--cap .lf-label,
+.lf-row--cap .lf-amount {
+    color: #6B7280;
+    font-size: 12px;
+}
+
+/* Total row */
+.lf-row--total {
+    background: #FEF3C7;
+    border-top: 2px solid #F0C040;
+}
+
+.lf-row--total .lf-label {
+    font-weight: 700;
+    font-size: 15px;
+    color: #1C1917;
+}
+
+.lf-row--total .lf-amount {
+    font-weight: 700;
+    font-size: 18px;
+    color: #1B5E42;
+}
+
+/* On-time note shown below amount box when subscription exists */
+.due-date-note {
+    font-size: 13px;
+    color: #6B7280;
+    margin: -8px 0 20px;
+    padding: 8px 12px;
+    background: #F0FDF4;
+    border-radius: 6px;
+    border: 1px solid #BBF7D0;
+}

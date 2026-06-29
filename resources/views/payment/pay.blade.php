@@ -10,8 +10,52 @@
 {{-- Amount box --}}
 <div class="pay-amount-box">
     <div class="label">Amount to Pay</div>
-    <div class="amount">₹{{ number_format($plan->amount, 2) }}</div>
+    <div class="amount">₹{{ number_format($lateFee['total'], 2) }}</div>
 </div>
+
+{{-- Late fee breakdown --}}
+@if($lateFee['is_overdue'])
+<div class="late-fee-box">
+    <div class="late-fee-header">
+        <span class="late-fee-icon">⚠</span>
+        <span>Payment overdue by <strong>{{ $lateFee['days_overdue'] }} day(s)</strong></span>
+    </div>
+    <table class="late-fee-table">
+        <tbody>
+            @foreach($lateFee['breakdown'] as $line)
+            <tr class="lf-row lf-row--{{ $line['type'] }}">
+                <td class="lf-label">
+                    {{ $line['label'] }}
+                    @if($line['note'])
+                        <span class="lf-note">{{ $line['note'] }}</span>
+                    @endif
+                </td>
+                <td class="lf-amount">
+                    @if($line['amount'] !== null)
+                        ₹{{ number_format($line['amount'], 2) }}
+                    @else
+                        —
+                    @endif
+                </td>
+            </tr>
+            @endforeach
+        </tbody>
+        <tfoot>
+            <tr class="lf-row lf-row--total">
+                <td class="lf-label">Total Due</td>
+                <td class="lf-amount">₹{{ number_format($lateFee['total'], 2) }}</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+@elseif($lateFee['has_subscription'] && $lateFee['due_date'])
+<p class="due-date-note">
+    Due date: {{ $lateFee['due_date']->format('d M Y') }}
+    @if($lateFee['on_time_note'] ?? null)
+        &nbsp;·&nbsp; {{ $lateFee['on_time_note'] }}
+    @endif
+</p>
+@endif
 
 {{-- UPI / QR section --}}
 <div class="upi-box">
@@ -27,6 +71,14 @@
     <p style="font-size:.8rem;color:var(--muted);margin-top:10px;">
         Open any UPI app (PhonePe, GPay, Paytm, BHIM) and scan the QR or enter the UPI ID above.
     </p>
+</div>
+
+{{-- After payment instruction --}}
+<div class="pay-notice">
+    <strong>After completing your payment</strong>, please inform ASCL at
+    <a href="mailto:smartcityaizawl@gmail.com">smartcityaizawl@gmail.com</a>
+    or call <strong>0389 2335554</strong> with your UPI transaction reference number.
+    Your subscription status will be updated once payment is confirmed.
 </div>
 
 <script>

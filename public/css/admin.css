@@ -1,0 +1,356 @@
+/* ─── ASCL Admin Panel ─── */
+
+/* Header */
+.admin-header {
+    background: var(--green-dark);
+    color: var(--white);
+    padding: 12px 28px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+
+.admin-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.admin-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-logo {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.admin-header-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.admin-header-sub {
+    font-size: .78rem;
+    opacity: .8;
+    color: var(--white);
+}
+
+.admin-back-site {
+    font-size: .82rem;
+    color: rgba(255,255,255,.75);
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,.35);
+    padding: 5px 12px;
+    border-radius: 5px;
+    transition: background .2s, color .2s;
+}
+
+.admin-back-site:hover {
+    background: rgba(255,255,255,.15);
+    color: var(--white);
+}
+
+/* Body */
+.admin-body {
+    max-width: 1300px;
+    margin: 32px auto;
+    padding: 0 24px;
+}
+
+/* Flash */
+.admin-flash {
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: .92rem;
+    font-weight: 500;
+}
+
+.admin-flash--success {
+    background: #D1FAE5;
+    border: 1px solid #6EE7B7;
+    color: #065F46;
+}
+
+/* Page header */
+.admin-page-header { margin-bottom: 20px; }
+
+.admin-page-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.admin-page-sub {
+    font-size: .88rem;
+    color: var(--muted);
+}
+
+/* Empty state */
+.admin-empty {
+    text-align: center;
+    padding: 60px 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.admin-empty-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.admin-empty-text { color: var(--muted); font-size: .95rem; }
+
+/* Table */
+.admin-table-wrap {
+    overflow-x: auto;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+    min-width: 1000px;
+}
+
+.admin-table th {
+    background: var(--bg);
+    padding: 11px 14px;
+    text-align: left;
+    font-size: .78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 14px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+.admin-table tbody tr:last-child td { border-bottom: none; }
+
+.admin-table tbody tr:hover { background: #FAFAF8; }
+
+/* Cell content helpers */
+.admin-payer-name { font-weight: 600; }
+.admin-payer-meta { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+
+.admin-utr {
+    font-size: .85rem;
+    background: var(--bg);
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    word-break: break-all;
+}
+
+.admin-amount { font-weight: 600; color: var(--green-dark); }
+.admin-amount-meta { font-size: .78rem; color: #92400E; margin-top: 2px; }
+
+.admin-muted { color: var(--muted); font-size: .82rem; }
+
+/* Badges */
+.admin-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+.admin-badge--overdue {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.admin-badge--ontime {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+/* Action form */
+.admin-action-form { min-width: 200px; }
+
+.admin-remarks {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: .82rem;
+    font-family: inherit;
+    resize: vertical;
+    margin-bottom: 8px;
+    background: var(--bg);
+}
+
+.admin-remarks:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 2px rgba(46,139,87,.1);
+}
+
+.admin-action-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.admin-btn {
+    flex: 1;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: .82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s;
+    font-family: inherit;
+}
+
+.admin-btn:hover { opacity: .88; }
+
+.admin-btn--paid {
+    background: var(--green);
+    color: var(--white);
+}
+
+.admin-btn--reject {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+}
+
+/* ─── Subscription table additions ─── */
+.admin-row--overdue { background: #FFF8F8; }
+.admin-row--overdue:hover { background: #FEF2F2; }
+
+.admin-cell-dept { font-weight: 600; }
+
+.admin-badge--due  { background: #FEF3C7; color: #92400E; }
+.admin-badge--soon { background: #FEF9C3; color: #854D0E; }
+.admin-badge--ok   { background: #D1FAE5; color: #065F46; }
+
+.admin-late-fee {
+    font-weight: 600;
+    color: #991B1B;
+    font-size: .88rem;
+}
+
+/* ─── Public status page ─── */
+.status-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.status-card--overdue { border-color: #FECACA; }
+
+.status-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.status-service-name {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+.status-badge--ok      { background: #D1FAE5; color: #065F46; }
+.status-badge--overdue { background: #FEE2E2; color: #991B1B; }
+
+.status-card-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 20px;
+}
+
+.status-countdown {
+    text-align: center;
+    min-width: 90px;
+    flex-shrink: 0;
+    padding: 12px;
+    background: var(--green-light);
+    border-radius: 8px;
+    border: 1px solid #b2d8c3;
+}
+
+.status-countdown--overdue {
+    background: #FEE2E2;
+    border-color: #FECACA;
+}
+
+.status-countdown-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1.1;
+}
+
+.status-countdown--overdue .status-countdown-num { color: #991B1B; }
+
+.status-countdown-label {
+    font-size: .72rem;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.status-details { flex: 1; }
+
+.status-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .9rem;
+}
+
+.status-detail-row:last-child { border-bottom: none; }
+
+.status-detail-label { color: var(--muted); }
+.status-detail-value { font-weight: 500; }
+
+.status-detail-row--fee .status-fee-amount { color: #991B1B; font-weight: 600; }
+.status-detail-row--total .status-detail-label,
+.status-detail-row--total .status-total-amount {
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--text);
+}
+
+.status-empty {
+    padding: 40px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
